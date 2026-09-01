@@ -5,8 +5,7 @@
   "description": "DOUBLE11 - Global E-Commerce, Logistics & Real-Time Telemetry Ecosystem",
   "scripts": {
     "dev": "next dev",
-    "build": "npx @cloudflare/next-on-pages",
-    "build:next": "next build",
+    "build": "next build",
     "start": "next start",
     "lint": "next lint",
     "pages:build": "npx @cloudflare/next-on-pages",
