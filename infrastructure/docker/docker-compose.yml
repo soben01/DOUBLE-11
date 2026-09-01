@@ -1,0 +1,131 @@
+version: '3.8'
+
+services:
+  # Next.js Full Stack Web Portal
+  portal-web:
+    build:
+      context: ../..
+      dockerfile: infrastructure/docker/Dockerfile.web
+    ports:
+      - "3000:3000"
+    environment:
+      - NODE_ENV=production
+      - NEXT_PUBLIC_API_URL=http://nginx-proxy:80
+    depends_on:
+      - auth-service
+      - ecommerce-service
+      - logistics-service
+      - tracking-service
+      - analytics-service
+    networks:
+      - double11-network
+
+  # Microservices
+  auth-service:
+    build:
+      context: ../../backend/auth-service
+      dockerfile: ../../infrastructure/docker/Dockerfile.service
+    ports:
+      - "4001:4001"
+    environment:
+      - PORT=4001
+      - JWT_SECRET=double11_ultra_secret_2026
+    networks:
+      - double11-network
+
+  ecommerce-service:
+    build:
+      context: ../../backend/ecommerce-service
+      dockerfile: ../../infrastructure/docker/Dockerfile.service
+    ports:
+      - "4002:4002"
+    environment:
+      - PORT=4002
+    networks:
+      - double11-network
+
+  logistics-service:
+    build:
+      context: ../../backend/logistics-service
+      dockerfile: ../../infrastructure/docker/Dockerfile.service
+    ports:
+      - "4003:4003"
+    environment:
+      - PORT=4003
+    networks:
+      - double11-network
+
+  tracking-service:
+    build:
+      context: ../../backend/tracking-service
+      dockerfile: ../../infrastructure/docker/Dockerfile.service
+    ports:
+      - "4004:4004"
+    environment:
+      - PORT=4004
+    networks:
+      - double11-network
+
+  analytics-service:
+    build:
+      context: ../../backend/analytics-service
+      dockerfile: ../../infrastructure/docker/Dockerfile.service
+    ports:
+      - "4005:4005"
+    environment:
+      - PORT=4005
+    networks:
+      - double11-network
+
+  notification-service:
+    build:
+      context: ../../backend/notification-service
+      dockerfile: ../../infrastructure/docker/Dockerfile.service
+    ports:
+      - "4006:4006"
+    environment:
+      - PORT=4006
+    networks:
+      - double11-network
+
+  # Database: PostgreSQL
+  postgres:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_DB: double11_db
+      POSTGRES_USER: double11_admin
+      POSTGRES_PASSWORD: double11_secure_password
+    ports:
+      - "5432:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+      - ../../database/schema.sql:/docker-entrypoint-initdb.d/init.sql
+    networks:
+      - double11-network
+
+  # Redis for Flash Sale Concurrency Locks
+  redis:
+    image: redis:7-alpine
+    ports:
+      - "6379:6379"
+    networks:
+      - double11-network
+
+  # Nginx Reverse Proxy
+  nginx-proxy:
+    image: nginx:alpine
+    ports:
+      - "80:80"
+    volumes:
+      - ../nginx/nginx.conf:/etc/nginx/nginx.conf:ro
+    depends_on:
+      - portal-web
+    networks:
+      - double11-network
+
+networks:
+  double11-network:
+    driver: bridge
+
+volumes:
+  pgdata:

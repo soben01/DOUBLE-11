@@ -1,0 +1,127 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&family=Outfit:wght@400;500;600;700;800;900&display=swap');
+
+:root {
+  --background: #090A0F;
+  --foreground: #F3F4F6;
+  --primary: #FF1E56;
+  --primary-glow: rgba(255, 30, 86, 0.4);
+  --cyan: #00F0FF;
+  --cyan-glow: rgba(0, 240, 255, 0.4);
+  --amber: #FFB800;
+  --surface: #11131F;
+  --surface-border: rgba(255, 255, 255, 0.08);
+}
+
+body {
+  color: var(--foreground);
+  background-color: var(--background);
+  font-family: 'Inter', system-ui, sans-serif;
+  overflow-x: hidden;
+  background-image: 
+    radial-gradient(circle at 50% 0%, rgba(255, 30, 86, 0.08) 0%, transparent 60%),
+    radial-gradient(circle at 90% 80%, rgba(0, 240, 255, 0.05) 0%, transparent 50%),
+    radial-gradient(circle at 10% 40%, rgba(121, 40, 202, 0.05) 0%, transparent 40%);
+  background-attachment: fixed;
+}
+
+/* Custom Cyber Scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: #0A0C14;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #1F2438;
+  border-radius: 3px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #FF1E56;
+}
+
+/* Glassmorphism Panel */
+.glass-panel {
+  background: rgba(17, 19, 31, 0.7);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.glass-panel-hover {
+  transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.glass-panel-hover:hover {
+  border-color: rgba(255, 30, 86, 0.35);
+  box-shadow: 0 8px 30px rgba(0, 0, 0, 0.5), 0 0 20px rgba(255, 30, 86, 0.15);
+  transform: translateY(-2px);
+}
+
+/* Cyber Grid Lines */
+.cyber-grid {
+  background-size: 40px 40px;
+  background-image: 
+    linear-gradient(to right, rgba(255, 255, 255, 0.03) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
+}
+
+.glow-red {
+  box-shadow: 0 0 20px rgba(255, 30, 86, 0.4);
+}
+
+.glow-cyan {
+  box-shadow: 0 0 20px rgba(0, 240, 255, 0.4);
+}
+
+.text-glow-red {
+  text-shadow: 0 0 12px rgba(255, 30, 86, 0.6);
+}
+
+.text-glow-cyan {
+  text-shadow: 0 0 12px rgba(0, 240, 255, 0.6);
+}
+
+.text-glow-gold {
+  text-shadow: 0 0 12px rgba(255, 172, 28, 0.6);
+}
+
+/* Double 11 Festival Badge */
+.double11-badge {
+  background: linear-gradient(135deg, #FF1E56 0%, #FFB800 100%);
+  color: #FFFFFF;
+  font-weight: 800;
+  letter-spacing: 0.05em;
+}
+
+/* Shimmer animation */
+@keyframes shimmer {
+  0% { transform: translateX(-100%); }
+  100% { transform: translateX(100%); }
+}
+
+.animate-shimmer {
+  position: relative;
+  overflow: hidden;
+}
+
+.animate-shimmer::after {
+  content: '';
+  position: absolute;
+  top: 0; right: 0; bottom: 0; left: 0;
+  transform: translateX(-100%);
+  background-image: linear-gradient(
+    90deg,
+    rgba(255, 255, 255, 0) 0,
+    rgba(255, 255, 255, 0.1) 50%,
+    rgba(255, 255, 255, 0) 100%
+  );
+  animation: shimmer 2.5s infinite;
+}
